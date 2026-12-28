@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open in OpenTone</title>
+  <style>
+    :root {
+      --bg: #FBF9F8;
+      --card: #FFFFFF;
+      --ink: #161618;
+      --muted: #6B6D80;
+      --coral: #FF6F61;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F0F11;
+        --card: #1C1C20;
+        --ink: #F5F5F7;
+        --muted: #A1A3B5;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      letter-spacing: 0.4px;
+    }
+    p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid rgba(107, 109, 128, 0.35);
+    }
+    .meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#161618" d="M73.18,37.62 A25.76,25.76 0 1,0 73.18,70.38 A20.58,20.58 0 1,1 73.18,37.62 Z" />
+      <path fill="#FF6F61" d="M46.11,42.34 A15.54,15.54 0 1,1 46.11,65.66 A12.46,12.46 0 1,0 46.11,42.34 Z" />
+    </svg>
+    <h1>OPENTONE</h1>
+    <p id="subtitle">Listen to this shared track in OpenTone.</p>
+    <a id="openBtn" class="btn btn-primary" href="opentone://s">Open in OpenTone</a>
+    <a id="downloadBtn" class="btn btn-secondary" href="https://github.com/aerouslabs-dev">Download OpenTone</a>
+    <div class="meta">An Open Audio Experience · Aerous Labs</div>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get("v") || "";
+    const t = params.get("t");
+    if (v) {
+      const deep = "opentone://s?v=" + encodeURIComponent(v) + (t ? "&t=" + encodeURIComponent(t) : "");
+      document.getElementById("openBtn").href = deep;
+      document.getElementById("subtitle").textContent = t
+        ? "Shared song starting at " + t + "s."
+        : "Tap below to play this song in OpenTone.";
+      // Attempt automatic handoff when opened in a mobile browser.
+      window.location.replace(deep);
+    }
+  </script>
+</body>
+</html>
