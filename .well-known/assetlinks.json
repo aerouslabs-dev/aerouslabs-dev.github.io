@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aerouslabs.opentone",
+      "sha256_cert_fingerprints": [
+        "A8:43:E4:08:C4:E0:DF:17:D2:21:B5:BF:DC:26:AC:8D:49:81:F0:46:72:D5:AA:9D:2B:4A:C4:C8:83:F8:6D:43"
+      ]
+    }
+  }
+]
