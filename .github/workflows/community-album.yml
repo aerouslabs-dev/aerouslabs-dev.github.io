@@ -1,0 +1,127 @@
+name: Community Album Intake
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [closed]
+
+# Least-privilege default; jobs below opt in only to what they need.
+permissions:
+  contents: read
+
+# Process updates for the same issue/PR sequentially without dropping commits.
+concurrency:
+  group: community-album-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    if: >-
+      github.event_name == 'issues' &&
+      startsWith(github.event.issue.title, '[Community Album]') &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run validator self-test
+        run: node .github/scripts/community-album.mjs --self-test
+
+      - name: Validate submission and update community.json
+        id: validate
+        run: node .github/scripts/community-album.mjs
+
+      - name: Comment validation result on issue
+        if: steps.validate.outputs.status == 'invalid' || steps.validate.outputs.status == 'duplicate'
+        env:
+          COMMENT_BODY: ${{ steps.validate.outputs.message }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "$COMMENT_BODY"
+
+      - name: Commit branch and open or update Pull Request
+        if: steps.validate.outputs.status == 'ok'
+        env:
+          BRANCH_NAME: ${{ steps.validate.outputs.branch }}
+          PR_TITLE: ${{ steps.validate.outputs.pr_title }}
+          PR_BODY: ${{ steps.validate.outputs.pr_body }}
+          ISSUE_ACK: ${{ steps.validate.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH_NAME"
+          git add community.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to community.json."
+          else
+            git commit -m "chore(community): submit album from issue #${ISSUE_NUMBER}"
+            git push --force-with-lease origin "$BRANCH_NAME"
+          fi
+
+          EXISTING_PR="$(gh pr list --repo "$REPO" --head "$BRANCH_NAME" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --repo "$REPO" --title "$PR_TITLE" --body "$PR_BODY"
+            PR_URL="$(gh pr view "$EXISTING_PR" --repo "$REPO" --json url --jq '.url')"
+          else
+            PR_URL="$(gh pr create --repo "$REPO" --base main --head "$BRANCH_NAME" --title "$PR_TITLE" --body "$PR_BODY")"
+          fi
+
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "${ISSUE_ACK}
+
+          Review PR: ${PR_URL}"
+
+  pr_followup:
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.event.pull_request.head.ref, 'community/issue-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_MERGED: ${{ github.event.pull_request.merged }}
+    steps:
+      - name: Update submission issue after PR closes
+        run: |
+          ISSUE_NUMBER="${HEAD_REF#community/issue-}"
+          case "$ISSUE_NUMBER" in
+            ''|*[!0-9]*)
+              echo "Skipping non-numeric branch suffix: $ISSUE_NUMBER"
+              exit 0
+              ;;
+          esac
+          if [ "$PR_MERGED" = "true" ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" \
+              --body "Your Community Album submission was approved and merged in #${PR_NUMBER}! It is now live in \`community.json\` and will appear in OpenTone shortly."
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason completed || true
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" \
+              --body "Submission PR #${PR_NUMBER} was closed without merging. If you'd like to revise your album, edit this issue with an updated OpenTone share link."
+          fi
