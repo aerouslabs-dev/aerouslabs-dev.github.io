@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — OpenTone | Aerous Labs</title>
+  <meta name="description" content="Frequently asked questions about OpenTone: open-source licensing, privacy, updates, release vs debug APKs, and audio features.">
+  <link rel="canonical" href="https://aerouslabs-dev.github.io/faq.html">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/opentone-favicon.svg">
+  <link rel="preload" href="assets/fonts/russo_one.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/urbanist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar" id="topbar" role="banner">
+      <a class="brand" href="index.html" aria-label="OpenTone home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="ot-outer" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z"/>
+          <path class="ot-inner" d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z"/>
+        </svg>
+        <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="index.html#features" data-i18n="nav_features">Features</a>
+        <a href="index.html#about" data-i18n="nav_about">About</a>
+        <a href="index.html#download" data-i18n="nav_download">Download</a>
+      </nav>
+      <div class="topbar-right">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">বাংলা</button>
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="nav-cta" href="index.html#download"><span data-i18n="nav_cta">Get the App</span></a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="faq_eyebrow">Common Questions</span>
+        <h1 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h1>
+        <p class="section-sub" data-i18n="faq_sub">Answers about OpenTone installation, privacy, updates, and audio capabilities.</p>
+      </div>
+    </section>
+
+    <section class="subpage-content">
+      <div class="container">
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary data-i18n="faq_q1">Is OpenTone completely free and open source?</summary>
+            <div class="faq-body" data-i18n="faq_a1">Yes. OpenTone is licensed under GPL-3.0 with zero ads, zero subscriptions, and zero analytics trackers.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="faq_q2">Is my listening history uploaded to a server?</summary>
+            <div class="faq-body" data-i18n="faq_a2">No. Your Listening Journal, streaks, playlists, and Wrapped statistics stay strictly on your device in Room/DataStore.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="faq_q3">What is the difference between debug and release APKs?</summary>
+            <div class="faq-body" data-i18n="faq_a3">Always install the *-release.apk file — it is optimized, faster, and signed with the official release keystore.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="faq_q4">Will updating erase my playlists or settings?</summary>
+            <div class="faq-body" data-i18n="faq_a4">No. Because builds share the same package ID (com.aerouslabs.opentone) and release signing key, installing a newer release over an existing one preserves all data.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brands">
+          <a class="brand" href="index.html" style="color:#f6f6f8;">
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z" fill="#F5F5F7"/><path d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z" fill="#FF6F61"/></svg>
+            <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
+          </a>
+        </div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="index.html" data-i18n="footer_home">Home</a>
+          <a href="install.html" data-i18n="footer_install">Install</a>
+          <a href="faq.html" data-i18n="footer_faq">FAQ</a>
+          <a href="changelog.html" data-i18n="footer_changelog">Changelog</a>
+          <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
+          <a href="https://github.com/aerouslabs-dev/OpenTone" target="_blank" rel="noopener noreferrer" data-i18n="footer_source">Source</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aerous Labs. OpenTone is licensed under GPL-3.0.</span>
+        <span>com.aerouslabs.opentone</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

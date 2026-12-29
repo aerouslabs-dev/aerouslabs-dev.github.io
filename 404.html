@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page Not Found | OpenTone</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/opentone-favicon.svg">
+  <link rel="preload" href="/assets/fonts/russo_one.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/urbanist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar" id="topbar" role="banner">
+      <a class="brand" href="/" aria-label="OpenTone home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="ot-outer" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z"/>
+          <path class="ot-inner" d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z"/>
+        </svg>
+        <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
+      </a>
+      <div class="topbar-right">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">বাংলা</button>
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="error-stage">
+    <p class="error-code">404</p>
+    <h1 class="section-title" data-i18n="err_title">Page Not Found</h1>
+    <p class="section-sub" data-i18n="err_sub" style="margin-bottom:28px;">The link you followed may have moved or no longer exists.</p>
+    <a class="btn btn-coral" href="/" data-i18n="err_btn">Back to Home</a>
+  </main>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
