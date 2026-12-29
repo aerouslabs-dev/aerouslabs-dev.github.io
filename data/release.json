@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "appName": "OpenTone",
+  "packageId": "com.aerouslabs.opentone",
+  "version": "7.1.1",
+  "tag": "v7.1.1",
+  "generation": 7,
+  "versionCode": 5001013,
+  "channel": "Stable",
+  "publishedAt": "2026-12-28T16:51:22Z",
+  "apkName": "OpenTone-7.1.1-release.apk",
+  "apkUrl": "https://github.com/aerouslabs-dev/OpenTone/releases/download/v7.1.1/OpenTone-7.1.1-release.apk",
+  "latestFallbackUrl": "https://github.com/aerouslabs-dev/OpenTone/releases/latest/download/OpenTone-7.1.1-release.apk",
+  "releaseUrl": "https://github.com/aerouslabs-dev/OpenTone/releases/tag/v7.1.1",
+  "sizeBytes": 154772815,
+  "sizeLabel": "147.6 MB",
+  "sha256": "eabdea7da0291e58ca22cc36959793820d46d6634be04790f33c3d7e588b3faa",
+  "sha256Source": "github-digest",
+  "changelog": "OpenTone 7.1.1 (versionCode 5001013 · Generation 7 · Stable)",
+  "updatedAt": "2026-12-29T14:44:42Z",
+  "orionStore": {
+    "issue": "https://github.com/RookieEnough/Orion-Data/issues/5718",
+    "status": "live",
+    "releaseKeyword": "apk",
+    "recommendedKeyword": "-release.apk",
+    "warnings": [
+      "Orion-Data submission #5718 uses releaseKeyword \"apk\", which can match OpenTone-7.1.1-debug.apk when both debug and release APKs are attached.",
+      "Orion Store icon URL points to OpenTone main branch (old navy/teal icon) instead of the charcoal/coral v7.0+ icon.",
+      "First Orion Store promo screenshot still displays OpenTone v7.0 (Gen 7) while the live build is 7.1.1."
+    ]
+  }
+}
