@@ -91,6 +91,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -100,7 +101,8 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: hidden; /* Fallback for browsers without overflow: clip */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -1779,6 +1781,66 @@ img, svg {
     width: 220px;
     right: -76px;
     bottom: -76px;
+  }
+}
+
+/* ---------- Compact Topbar (phones) ---------- */
+@media (max-width: 480px) {
+  .topbar-wrap {
+    padding: 0 12px;
+  }
+
+  .topbar {
+    padding: 7px 7px 7px 12px;
+    gap: 8px;
+  }
+
+  .topbar .brand {
+    gap: 7px;
+  }
+
+  .topbar .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .topbar .brand-word {
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .topbar .icon-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .topbar .lang-toggle {
+    height: 36px;
+    padding: 0 9px;
+    white-space: nowrap;
+  }
+
+  .topbar .nav-cta {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .topbar .nav-cta svg {
+    display: none;
+  }
+}
+
+/* Below 360px only the logo mark fits beside the controls */
+@media (max-width: 359px) {
+  .topbar .brand-word {
+    display: none;
   }
 }
 
