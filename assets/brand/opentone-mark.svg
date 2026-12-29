@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="OpenTone logo mark">
+  <title>OpenTone</title>
+  <path class="ot-outer" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z" fill="#17171A"/>
+  <path class="ot-inner" d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z" fill="#FF5A36"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ahnaf Islam Rafi AR monogram">
+  <title>Ahnaf Islam Rafi</title>
+  <defs>
+    <linearGradient id="arAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c6e91"/>
+      <stop offset="52%" stop-color="#11161d"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer hexagonal frame -->
+  <path
+    d="M60 8 L104 33 L104 87 L60 112 L16 87 L16 33 Z"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="7"
+    stroke-linejoin="round"
+  />
+  <!-- Stylized A apex & crossbar -->
+  <path
+    d="M60 18 L34 86 L46 86 L54 64 L66 64 L60 44 L66 44 L76 86 L86 86 Z"
+    fill="url(#arAccent)"
+  />
+  <!-- Integrated R curve & leg -->
+  <path
+    d="M61 42 C78 40 84 52 76 62 C72 67 66 69 60 69 L60 58 C65 58 70 56 70 52 C70 48 65 47 61 47 Z"
+    fill="currentColor"
+  />
+  <path
+    d="M62 67 L84 94 L72 94 L55 72 Z"
+    fill="currentColor"
+  />
+</svg>
