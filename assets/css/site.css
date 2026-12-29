@@ -1541,10 +1541,16 @@ img, svg {
 }
 
 .avatar-circle.is-ai {
-  background: var(--bg-panel);
+  background: #ffffff;
   color: var(--coral);
   font-size: 0.78rem;
-  border-color: var(--border-coral);
+  border-color: var(--border);
+  padding: 6px;
+}
+
+.avatar-circle.is-ai img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .credit-card h3 {
