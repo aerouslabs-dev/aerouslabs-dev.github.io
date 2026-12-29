@@ -206,66 +206,24 @@
     }, 4400);
   }
 
-  /* ---------- EN / BN Language Toggle ---------- */
-  const i18n = {
-    en: {
-      nav_home: "Home",
-      nav_features: "Features",
-      nav_about: "About",
-      nav_download: "Download",
-      nav_cta: "Get the App",
-      hero_rule_pre: "AN ",
-      hero_rule_accent: "OPEN",
-      hero_rule_post: " AUDIO EXPERIENCE",
-      hero_stream: "Stream. Discover.",
-      hero_feel: "Feel.",
-      hero_dl: "Download App",
-      hero_explore: "Explore Features",
-      lang_btn: "বাংলা"
-    },
-    bn: {
-      nav_home: "হোম",
-      nav_features: "ফিচার",
-      nav_about: "আমাদের সম্পর্কে",
-      nav_download: "ডাউনলোড",
-      nav_cta: "অ্যাপ নিন",
-      hero_rule_pre: "একটি ",
-      hero_rule_accent: "ওপেন",
-      hero_rule_post: " অডিও অভিজ্ঞতা",
-      hero_stream: "স্ট্রিম। আবিষ্কার।",
-      hero_feel: "অনুভব।",
-      hero_dl: "অ্যাপ ডাউনলোড",
-      hero_explore: "ফিচার দেখুন",
-      lang_btn: "EN"
-    }
-  };
-
+  /* ---------- EN / BN Language Toggle (delegates to shared assets/js/i18n.js) ---------- */
   let lang = "en";
-  const applyLang = (next) => {
-    lang = next;
-    root.setAttribute("lang", next);
-    const t = i18n[next];
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const k = el.getAttribute("data-i18n");
-      if (t[k]) el.textContent = t[k];
-    });
-    if (langToggle) langToggle.textContent = t.lang_btn;
-    const rule = document.getElementById("heroRuleText");
-    if (rule) {
-      rule.textContent = "";
-      rule.append(t.hero_rule_pre);
-      const em = document.createElement("em");
-      em.textContent = t.hero_rule_accent;
-      rule.append(em);
-      rule.append(t.hero_rule_post);
+  try {
+    const savedLang = localStorage.getItem("ot-lang");
+    if (savedLang === "bn" || savedLang === "en") lang = savedLang;
+  } catch (_) {}
+
+  langToggle?.addEventListener("click", () => {
+    lang = document.documentElement.getAttribute("lang") === "bn" ? "en" : "bn";
+    if (window.OpenToneI18n?.applyLanguage) {
+      window.OpenToneI18n.applyLanguage(lang);
+    } else {
+      root.setAttribute("lang", lang);
     }
     const active = navLinks.find((a) => a.classList.contains("is-active")) || navLinks[0];
     if (active) requestAnimationFrame(() => moveIndicator(active));
-  };
-
-  langToggle?.addEventListener("click", () => {
-    applyLang(lang === "en" ? "bn" : "en");
   });
+  if (langToggle) langToggle.dataset.i18nBound = "1";
 
   /* ---------- Release Data Sync (data/release.json -> GitHub API -> static v7.1.1) ---------- */
   const FALLBACK_RELEASE = {
