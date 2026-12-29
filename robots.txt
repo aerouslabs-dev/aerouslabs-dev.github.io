@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aerouslabs-dev.github.io/sitemap.xml
