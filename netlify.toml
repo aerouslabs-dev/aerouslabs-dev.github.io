@@ -1,0 +1,78 @@
+# Netlify configuration for OpenTone (aerouslabs-dev.github.io)
+# Note: GitHub Pages legacy branch deploy remains untouched as the primary host.
+
+[build]
+  publish = "."
+  command = "node .github/scripts/update-release.mjs --verify-only"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Preserve protected paths and static files first (force = false never overrides real files).
+[[redirects]]
+  from = "/s/*"
+  to = "/s/:splat"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/.well-known/*"
+  to = "/.well-known/:splat"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/community.json"
+  to = "/community.json"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/data/*"
+  to = "/data/:splat"
+  status = 200
+  force = false
+
+# Fallback to the landing page for unknown routes (never overrides existing files/directories).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Global security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Digital Asset Links (Android App Links verification)
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+# Always serve fresh release & community metadata
+[[headers]]
+  for = "/data/release.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/community.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# Long-term caching for self-hosted fonts
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
