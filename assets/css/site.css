@@ -1515,6 +1515,7 @@ img, svg {
   width: 56px;
   height: 56px;
   border-radius: 50%;
+  overflow: hidden;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
@@ -1523,6 +1524,15 @@ img, svg {
   background: linear-gradient(135deg, #ffd1c7, #ff8f74);
   border: 2px solid var(--surface-strong);
   box-shadow: 0 10px 22px rgba(15, 15, 17, 0.14);
+  flex-shrink: 0;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 .avatar-circle.is-dark {
