@@ -57,7 +57,6 @@
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#about" data-i18n="nav_about">About</a>
         <a href="#download" data-i18n="nav_download">Download</a>
-        <a href="desktop.html" data-i18n="nav_desktop">Desktop</a>
         <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
       </nav>
 
@@ -420,7 +419,7 @@
                 </svg>
                 <span id="dlPrimaryLabel">Download OpenTone 7.1.1 APK</span>
               </a>
-              <a class="btn btn-outline" href="desktop.html">Desktop (.exe / .msi / .deb)</a>
+              <a class="btn btn-outline" href="#desktop">Desktop (.exe / .msi / .deb)</a>
               <a class="btn btn-outline" id="dlReleaseLink" href="https://github.com/aerouslabs-dev/OpenTone/releases/tag/v7.1.1" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
               <a class="btn btn-outline" href="https://t.me/aerouslabs" target="_blank" rel="noopener noreferrer">Telegram</a>
             </div>
@@ -431,6 +430,72 @@
             <pre class="changelog-text" id="dlChangelog">OpenTone 7.1.1 (versionCode 5001013 · Generation 7 · Stable)</pre>
             <div class="orion-note">
               <strong>Orion Store:</strong> Live via <code>RookieEnough/Orion-Data#5718</code>. Recommended update: narrow <code>releaseKeyword</code> to <code>-release.apk</code> so debug APKs are never selected.
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Section (same scroll flow, matching site.css cards) -->
+        <div class="section-head reveal" id="desktop" style="margin-top:64px;">
+          <span class="eyebrow" data-i18n="dt_eyebrow">Desktop Release (Windows &amp; Linux)</span>
+          <h2 class="section-title" data-i18n="dt_title">Get OpenTone for Desktop</h2>
+          <p class="section-sub" data-i18n="dt_sub">Official Windows (.exe, .msi) and Linux (.deb) installers synced from <code>data/desktop-release.json</code> and GitHub Releases (<code>desktop-v*</code>).</p>
+        </div>
+
+        <div class="download-card reveal">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.55rem;" data-i18n="dt_card_title">Latest Stable Desktop Release</h3>
+            <p style="margin:8px 0 0;color:var(--text-muted);" data-i18n="dt_card_sub">Compose Multiplatform Desktop with libmpv/libvlc audio, synced lyrics, 5-band DSP EQ, and local library support.</p>
+            <p id="dtOsHint" style="margin:8px 0 0;color:var(--coral);font-weight:700;font-size:0.88rem;"></p>
+
+            <div class="dl-meta-grid">
+              <div class="dl-stat"><small>Version</small><strong id="dtVersion">1.0.0 (Gen 1)</strong></div>
+              <div class="dl-stat"><small>Published</small><strong id="dtDate">Dec 31, 2026</strong></div>
+              <div class="dl-stat"><small>Tag</small><strong id="dtTag">desktop-v1.0.0</strong></div>
+              <div class="dl-stat"><small>License</small><strong>GPL-3.0</strong></div>
+            </div>
+
+            <div class="checksum-box">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.EXE)</strong>
+              <code id="dtShaExe">1927e72c316c286784231dc86eccb784fb0ce856ff01937e2c2fc7963104749c</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="exe">Copy</button>
+            </div>
+            <div class="checksum-box" style="margin-top:8px;">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.MSI)</strong>
+              <code id="dtShaMsi">9d71f4a96bba7432465ff0df23541433d08d42c62ab2ad1c5a616cf22979176d</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="msi">Copy</button>
+            </div>
+            <div class="checksum-box" style="margin-top:8px;">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.DEB)</strong>
+              <code id="dtShaDeb">5c40762d9a00462b76da2123ab43261baaf9ab20c59a4a6d878693812703a58a</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="deb">Copy</button>
+            </div>
+
+            <div class="dl-actions">
+              <a class="btn btn-coral" id="dtBtnExe" data-magnetic href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.exe">
+                <span>Windows .EXE</span>
+                <small id="dtMetaExe" style="opacity:0.88;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtBtnMsi" href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.msi">
+                <span>Windows .MSI</span>
+                <small id="dtMetaMsi" style="opacity:0.8;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtBtnDeb" href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-linux.deb">
+                <span>Linux .DEB</span>
+                <small id="dtMetaDeb" style="opacity:0.8;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtReleaseLink" href="https://github.com/aerouslabs-dev/OpenTone/releases/tag/desktop-v1.0.0" target="_blank" rel="noopener noreferrer">GitHub Release</a>
+            </div>
+          </div>
+
+          <div class="changelog-panel">
+            <h3>Desktop Release Notes</h3>
+            <pre class="changelog-text" id="dtChangelog">OpenTone Desktop v1.0.0 (Generation 1 · Stable)
+• Native Windows (.exe, .msi) &amp; Linux (.deb) installers
+• Streaming &amp; local audio playback (libmpv / libvlc)
+• Synced lyrics, 5-band DSP equalizer, queue &amp; playlists
+• Light, Dark, Black Glass &amp; System themes</pre>
+            <div class="orion-note" data-i18n="dt_sysreq">
+              <strong>System Requirements:</strong> Windows 10 or later (64-bit) · Ubuntu 20.04+ / Debian 11+ (64-bit). Linux install: <code>sudo apt install ./OpenTone-Desktop-1.0.0-linux.deb</code>
             </div>
           </div>
         </div>
@@ -541,7 +606,7 @@
         <nav class="footer-links" aria-label="Footer links">
           <a href="#home" data-i18n="footer_home">Home</a>
           <a href="#features" data-i18n="footer_features">Features</a>
-          <a href="desktop.html">Desktop</a>
+          <a href="#desktop" data-i18n="nav_desktop">Desktop</a>
           <a href="install.html" data-i18n="footer_install">Install Guide</a>
           <a href="faq.html" data-i18n="footer_faq">FAQ</a>
           <a href="changelog.html" data-i18n="footer_changelog">Changelog</a>
@@ -560,5 +625,6 @@
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/desktop.js" defer></script>
 </body>
 </html>

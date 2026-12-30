@@ -37,7 +37,9 @@
     const tag = rel.tag || FALLBACK_TAG;
     const gen = rel.generation || 1;
     const releaseUrl = rel.releaseUrl || `https://github.com/aerouslabs-dev/OpenTone/releases/tag/${tag}`;
-    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const assets = Array.isArray(rel.installers)
+      ? rel.installers
+      : (Array.isArray(rel.assets) ? rel.assets : []);
 
     const verEl = document.getElementById("dtVersion");
     const tagEl = document.getElementById("dtTag");
