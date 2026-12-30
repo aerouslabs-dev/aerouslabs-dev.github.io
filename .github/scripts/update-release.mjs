@@ -14,8 +14,9 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const REPO = "aerouslabs-dev/OpenTone";
-const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
+const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const RELEASE_JSON_PATH = path.resolve("data/release.json");
+const DESKTOP_RELEASE_JSON_PATH = path.resolve("data/desktop-release.json");
 const ORION_RECOMMENDED_KEYWORD = "-release.apk";
 
 const PROTECTED_BASELINE = [
@@ -154,6 +155,43 @@ function readPrevious() {
   }
 }
 
+export function selectReleases(releases) {
+  const stable = Array.isArray(releases)
+    ? releases.filter((r) => r && !r.draft && !r.prerelease && typeof r.tag_name === "string")
+    : [];
+
+  const android = stable.find(
+    (r) =>
+      /^v\d/i.test(r.tag_name) &&
+      Array.isArray(r.assets) &&
+      r.assets.some((a) => typeof a?.name === "string" && a.name.endsWith("-release.apk") && !a.name.toLowerCase().includes("debug"))
+  ) || null;
+
+  const desktop = stable.find(
+    (r) =>
+      /^desktop-v\d/i.test(r.tag_name) &&
+      Array.isArray(r.assets) &&
+      r.assets.some((a) => typeof a?.name === "string" && /\.(exe|msi|deb)$/i.test(a.name))
+  ) || null;
+
+  return { android, desktop };
+}
+
+async function fetchReleasesPaginated(headers, maxPages = 5) {
+  const collected = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const res = await fetch(`${API_URL}&page=${page}`, { headers });
+    if (!res.ok) throw new Error(`GitHub API returned HTTP ${res.status}`);
+    const batch = await res.json();
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    collected.push(...batch);
+    const { android, desktop } = selectReleases(collected);
+    if (android && desktop) break;
+    if (batch.length < 30) break;
+  }
+  return collected;
+}
+
 async function main() {
   if (!verifyProtectedFiles()) {
     process.exitCode = 1;
@@ -180,14 +218,44 @@ async function main() {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  let release;
+  let allReleases;
   try {
-    const res = await fetch(API_URL, { headers });
-    if (!res.ok) throw new Error(`GitHub API returned HTTP ${res.status}`);
-    release = await res.json();
+    allReleases = await fetchReleasesPaginated(headers);
   } catch (err) {
-    console.warn(`[WARN] Failed to fetch latest release (${err.message}); keeping previous data/release.json.`);
+    console.warn(`[WARN] Failed to fetch releases (${err.message}); keeping previous data/release.json.`);
     return;
+  }
+
+  const { android: release, desktop: desktopRelease } = selectReleases(allReleases);
+
+  // Desktop releases (desktop-v*) are tracked separately in data/desktop-release.json
+  // and must never replace the Android release in data/release.json.
+  if (desktopRelease && !dryRun) {
+    const dAssets = Array.isArray(desktopRelease.assets) ? desktopRelease.assets : [];
+    const installers = dAssets
+      .filter((a) => typeof a?.name === "string" && /\.(exe|msi|deb)$/i.test(a.name))
+      .map((a) => ({
+        name: a.name,
+        url: a.browser_download_url,
+        sizeBytes: Number(a.size) || 0,
+        sha256: typeof a.digest === "string" && a.digest.startsWith("sha256:") ? a.digest.slice(7).toLowerCase() : null,
+      }));
+    if (installers.length > 0) {
+      const dVer = desktopRelease.tag_name.replace(/^desktop-v/i, "");
+      const desktopPayload = {
+        schemaVersion: 1,
+        appName: "OpenTone Desktop",
+        version: dVer,
+        tag: desktopRelease.tag_name,
+        generation: Number(dVer.split(".")[0]) || 1,
+        publishedAt: desktopRelease.published_at || null,
+        releaseUrl: desktopRelease.html_url,
+        installers,
+        changelog: stripToPlainText(desktopRelease.body),
+      };
+      fs.writeFileSync(DESKTOP_RELEASE_JSON_PATH, `${JSON.stringify(desktopPayload, null, 2)}\n`, "utf8");
+      console.log(`[DESKTOP] Synced data/desktop-release.json for ${desktopRelease.tag_name}.`);
+    }
   }
 
   if (!release || release.draft || release.prerelease || !release.tag_name) {
@@ -300,7 +368,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`[ERROR] ${err.message}`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+if (isMain) {
+  main().catch((err) => {
+    console.error(`[ERROR] ${err.message}`);
+    process.exitCode = 1;
+  });
+}
