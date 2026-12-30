@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "appName": "OpenTone Desktop",
+  "version": "1.0.0",
+  "tag": "desktop-v1.0.0",
+  "generation": 1,
+  "publishedAt": "2026-12-30T21:18:39Z",
+  "releaseUrl": "https://github.com/aerouslabs-dev/OpenTone/releases/tag/desktop-v1.0.0",
+  "installers": [
+    {
+      "name": "OpenTone-Desktop-1.0.0-linux.deb",
+      "url": "https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-linux.deb",
+      "sizeBytes": 97452036,
+      "sha256": "5c40762d9a00462b76da2123ab43261baaf9ab20c59a4a6d878693812703a58a"
+    },
+    {
+      "name": "OpenTone-Desktop-1.0.0-windows.exe",
+      "url": "https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.exe",
+      "sizeBytes": 106531840,
+      "sha256": "1927e72c316c286784231dc86eccb784fb0ce856ff01937e2c2fc7963104749c"
+    },
+    {
+      "name": "OpenTone-Desktop-1.0.0-windows.msi",
+      "url": "https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.msi",
+      "sizeBytes": 105914828,
+      "sha256": "9d71f4a96bba7432465ff0df23541433d08d42c62ab2ad1c5a616cf22979176d"
+    }
+  ],
+  "changelog": "What's Changed\n* Feat/opentone 7.0 gen7 by @aerouslabs-dev in https://github.com/aerouslabs-dev/OpenTone/pull/1\n\nNew Contributors\n* @aerouslabs-dev made their first contribution in https://github.com/aerouslabs-dev/OpenTone/pull/1\n\nFull Changelog: https://github.com/aerouslabs-dev/OpenTone/compare/v7.1.1...desktop-v1.0.0"
+}

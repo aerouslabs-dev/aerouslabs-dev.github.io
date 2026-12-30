@@ -315,10 +315,21 @@
       }
     } catch (_) {}
     try {
-      const r = await fetch("https://api.github.com/repos/aerouslabs-dev/OpenTone/releases/latest");
+      const r = await fetch("https://api.github.com/repos/aerouslabs-dev/OpenTone/releases?per_page=20");
       if (r.ok) {
-        const rel = await r.json();
-        if (rel && !rel.draft && !rel.prerelease && Array.isArray(rel.assets)) {
+        const list = await r.json();
+        const rel = Array.isArray(list)
+          ? list.find(
+              (item) =>
+                item &&
+                !item.draft &&
+                !item.prerelease &&
+                /^v\d/i.test(String(item.tag_name || "")) &&
+                Array.isArray(item.assets) &&
+                item.assets.some((a) => typeof a.name === "string" && a.name.endsWith("-release.apk") && !a.name.toLowerCase().includes("debug"))
+            )
+          : null;
+        if (rel) {
           const asset = rel.assets.find((a) => typeof a.name === "string" && a.name.endsWith("-release.apk") && !a.name.toLowerCase().includes("debug"));
           if (asset) {
             const ver = String(rel.tag_name || "").replace(/^v/i, "");
