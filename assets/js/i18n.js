@@ -9,6 +9,7 @@
       nav_features: "ফিচার",
       nav_about: "আমাদের সম্পর্কে",
       nav_download: "ডাউনলোড",
+      nav_desktop: "ডেস্কটপ",
       nav_cta: "অ্যাপ নিন",
       footer_home: "হোম",
       footer_features: "ফিচার",
@@ -132,6 +133,23 @@
       priv_3_d: "গান শেয়ার করলে প্রাথমিক Cloudflare Worker বা ফলব্যাক GitHub Pages লিংক তৈরি হয়। /.well-known/assetlinks.json শুধুই Android App Links যাচাইয়ের জন্য ব্যবহৃত হয়।",
       priv_4_t: "ওয়েবসাইটে কোনো ট্র্যাকার নেই",
       priv_4_d: "এই ওয়েবসাইটটি শুধুই আপনার থিম ও ভাষার পছন্দ localStorage-এ সংরক্ষণ করে — কোনো কুকি বা থার্ড-পার্টি ট্র্যাকার নেই।",
+
+      // Desktop page
+      dt_eyebrow: "ডেস্কটপ রিলিজ (Windows ও Linux)",
+      dt_title: "OpenTone ডেস্কটপ ইনস্টল করুন",
+      dt_sub: "data/desktop-release.json এবং GitHub Releases (desktop-v*) থেকে সরাসরি সিঙ্ককৃত অফিশিয়াল ইনস্টলার ও SHA-256 চেকসাম।",
+      dt_card_title: "সর্বশেষ স্ট্যাবল ডেস্কটপ বিল্ড",
+      dt_card_sub: "Compose Multiplatform Desktop + libmpv/libvlc অডিও ইঞ্জিন, সিঙ্কড লিরিক্স, ৫-ব্যান্ড EQ এবং লোকাল লাইব্রেরি।",
+      dt_sysreq: "সিস্টেম রিকোয়ারমেন্ট: Windows 10 বা পরবর্তী (৬৪-বিট) · Ubuntu 20.04+ / Debian 11+ (৬৪-বিট)",
+      dt_steps_title: "প্ল্যাটফর্ম অনুযায়ী ইনস্টলেশন ধাপ",
+      dt_s1_t: "Windows (.EXE কুইক ইনস্টলার)",
+      dt_s1_d: "পার্সোনাল পিসির জন্য সবচেয়ে সহজ। ডাউনলোড করে চালু করলেই Start Menu ও Desktop শর্টকাট সহ ইনস্টল হবে।",
+      dt_s2_t: "Windows (.MSI ইনস্টলার)",
+      dt_s2_d: "স্ট্যান্ডার্ড Windows Installer প্যাকেজ — প্যাকেজ ম্যানেজার বা স্ক্রিপ্টেড ডিপ্লয়মেন্টের জন্য উপযুক্ত।",
+      dt_s3_t: "Linux (.DEB প্যাকেজ)",
+      dt_s3_d: "Ubuntu বা Debian-এ টার্মিনালে sudo apt install ./OpenTone-Desktop-<version>-linux.deb চালিয়ে ইনস্টল করুন।",
+      dt_s4_t: "SHA-256 চেকসাম যাচাই",
+      dt_s4_d: "ডাউনলোডের পর নিচের SHA-256 হ্যাশ বা GitHub Release-এর SHA256SUMS.txt ফাইলের সাথে মিলিয়ে নিশ্চিত হোন।",
 
       // 404
       err_title: "পৃষ্ঠাটি পাওয়া যায়নি",

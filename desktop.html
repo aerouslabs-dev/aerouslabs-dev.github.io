@@ -3,340 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenTone Desktop — Your music. Beyond mobile. | Aerous Labs</title>
-  <meta name="description" content="Download OpenTone Desktop for Windows (.exe, .msi) and Linux (.deb) by Aerous Labs. Warm editorial glassmorphism, synced lyrics, 5-band DSP EQ, and local library.">
+  <title>OpenTone Desktop — Download &amp; Install | Aerous Labs</title>
+  <meta name="description" content="Download OpenTone Desktop for Windows (.exe, .msi) and Linux (.deb) by Aerous Labs. Synced from data/desktop-release.json with SHA-256 verification.">
   <meta name="theme-color" content="#FFF5EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="OpenTone Desktop — Your music. Beyond mobile.">
-  <meta property="og:description" content="Bring the OpenTone listening experience to your desktop on Windows and Linux.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://aerouslabs-dev.github.io/desktop.html">
   <link rel="canonical" href="https://aerouslabs-dev.github.io/desktop.html">
   <link rel="icon" type="image/svg+xml" href="assets/brand/opentone-favicon.svg">
   <link rel="preload" href="assets/fonts/russo_one.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/urbanist.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/desktop.css">
 </head>
-<body class="dt-body">
-  <!-- Flowing Background Canvas & Ribbons -->
-  <div class="dt-bg" aria-hidden="true">
-    <canvas id="dtParticlesCanvas" class="dt-particles"></canvas>
-    <svg class="dt-ribbon dt-ribbon-tl" viewBox="0 0 700 500" preserveAspectRatio="none">
-      <path fill="rgba(249, 87, 28, 0.14)" d="M0,0 H640 C510,120 380,115 240,245 C140,340 80,410 0,490 Z"/>
-      <path fill="#FF6B2B" d="M0,0 H450 C345,100 245,98 155,205 C92,280 48,352 0,408 Z"/>
-      <path fill="#18181B" d="M0,0 H215 C160,82 104,104 58,184 C26,236 12,276 0,310 Z"/>
-    </svg>
-    <svg class="dt-ribbon dt-ribbon-br" viewBox="0 0 700 500" preserveAspectRatio="none">
-      <path fill="rgba(249, 87, 28, 0.16)" d="M700,500 H60 C190,380 320,385 460,255 C560,160 620,90 700,10 Z"/>
-      <path fill="#F9571C" d="M700,500 H250 C355,400 455,402 545,295 C608,220 652,148 700,92 Z"/>
-      <path fill="#18181B" d="M700,500 H485 C540,418 596,396 642,316 C674,264 688,224 700,190 Z"/>
-    </svg>
-    <div class="dt-vinyl-edge dt-vinyl-left"></div>
-    <div class="dt-vinyl-edge dt-vinyl-right"></div>
-    <div class="dt-radial-glow"></div>
-  </div>
-
-  <!-- Top Navbar -->
+<body>
+  <!-- Floating Pill Header (shared with index.html) -->
   <div class="topbar-wrap">
-    <header class="topbar dt-topbar" id="topbar" role="banner">
-      <a class="brand dt-logo-enter" href="index.html" aria-label="OpenTone home">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path class="ot-outer" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z"/>
-          <path class="ot-inner" d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z"/>
-        </svg>
-        <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
-      </a>
-
-      <nav class="nav" id="siteNav" aria-label="Primary navigation">
-        <a href="index.html" data-dt-i18n="nav_home">Home</a>
-        <a href="index.html#features" data-dt-i18n="nav_features">Features</a>
-        <a href="index.html#about" data-dt-i18n="nav_about">About</a>
-        <a href="#platforms" class="is-active dt-nav-active" data-dt-i18n="nav_download">Download</a>
-        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-      </nav>
-
-      <div class="topbar-right">
-        <button type="button" class="lang-toggle dt-lang-pill" id="dtLangToggle" aria-label="Switch language">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span id="dtLangLabel">বাংলা</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
-        <a class="nav-cta dt-cta-pill" href="#platforms">
-          <span data-dt-i18n="nav_cta">Get OpenTone Desktop</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-    </header>
-  </div>
-
-  <main class="dt-main">
-    <!-- ==================== HERO ==================== -->
-    <section class="dt-hero container" aria-label="OpenTone Desktop hero">
-      <div class="dt-hero-left">
-        <div class="dt-badge dt-stagger-1">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
-          </svg>
-          <span data-dt-i18n="hero_badge">AVAILABLE FOR DESKTOP</span>
-        </div>
-
-        <h1 class="dt-headline dt-stagger-2">
-          <span class="dt-headline-dark" data-dt-i18n="hero_title_1">Your music.</span><br>
-          <span class="dt-headline-gradient" data-dt-i18n="hero_title_2">Beyond mobile.</span>
-        </h1>
-
-        <p class="dt-subtitle dt-stagger-3" data-dt-i18n="hero_sub">
-          Bring the OpenTone listening experience to your desktop.
-        </p>
-
-        <div class="dt-divider dt-stagger-3" aria-hidden="true"></div>
-
-        <div class="dt-version-pill dt-stagger-3" id="dtReleasePill">
-          <span class="dt-dot-live" aria-hidden="true"></span>
-          <span id="dtReleaseSummary">OpenTone Desktop v1.0.0 · Gen 1</span>
-        </div>
-      </div>
-
-      <div class="dt-hero-right dt-laptop-enter">
-        <!-- Floating Music Notes -->
-        <span class="dt-float-note dt-note-1" aria-hidden="true">♪</span>
-        <span class="dt-float-note dt-note-2" aria-hidden="true">♫</span>
-        <span class="dt-float-note dt-note-3" aria-hidden="true">♬</span>
-
-        <!-- Realistic Angled Laptop Mockup -->
-        <div class="dt-laptop-stage">
-          <div class="dt-laptop-bezel">
-            <div class="dt-laptop-camera" aria-hidden="true"></div>
-            <div class="dt-laptop-screen">
-              <!-- Desktop App Topbar -->
-              <div class="dt-app-topbar">
-                <div class="dt-app-brand">
-                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#18181B" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z"/>
-                    <path fill="#F9571C" d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z"/>
-                  </svg>
-                  <strong>OPENTONE</strong>
-                </div>
-                <div class="dt-app-pills">
-                  <span class="is-on">Home</span>
-                  <span>Now Playing</span>
-                  <span>Library</span>
-                  <span>Queue</span>
-                  <span>Equalizer</span>
-                </div>
-                <div class="dt-app-search">Search songs, artists...</div>
-              </div>
-
-              <div class="dt-app-body">
-                <!-- Sidebar -->
-                <aside class="dt-app-sidebar">
-                  <span class="is-active">Home</span>
-                  <span>Search</span>
-                  <span>Library</span>
-                  <span>Playlists</span>
-                  <span>Equalizer</span>
-                  <span>Settings</span>
-                </aside>
-
-                <!-- Main Area -->
-                <div class="dt-app-content">
-                  <div class="dt-app-banner">
-                    <div>
-                      <strong>Good evening!</strong>
-                      <small>Let's listen to something great today.</small>
-                      <span class="dt-app-play-chip">▶ Play Something</span>
-                    </div>
-                    <div class="dt-waveform" id="dtWaveform" aria-hidden="true">
-                      <span></span><span></span><span></span><span></span><span></span>
-                      <span></span><span></span><span></span><span></span><span></span>
-                      <span></span><span></span>
-                    </div>
-                  </div>
-
-                  <div class="dt-app-section-title">
-                    <span>Recently Played</span>
-                    <small>See All →</small>
-                  </div>
-
-                  <div class="dt-app-cards" id="dtMockCards">
-                    <div class="dt-mock-card is-focus" style="--c1:#FF8A5B;--c2:#2C1E2B"><span>Sunset Echo</span></div>
-                    <div class="dt-mock-card" style="--c1:#6E5BFF;--c2:#1B1D3B"><span>Night Drive</span></div>
-                    <div class="dt-mock-card" style="--c1:#F9571C;--c2:#18181B"><span>Acoustic Air</span></div>
-                    <div class="dt-mock-card" style="--c1:#23A69A;--c2:#11232E"><span>Ocean Drift</span></div>
-                    <div class="dt-mock-card" style="--c1:#E05D76;--c2:#231424"><span>Late Hours</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mini-Player Bar -->
-              <div class="dt-app-player">
-                <div class="dt-app-track">
-                  <span class="dt-app-cover"></span>
-                  <div>
-                    <strong id="dtMockTrackTitle">Sunset Echo</strong>
-                    <small id="dtMockTrackArtist">OpenTone Mix</small>
-                  </div>
-                </div>
-                <div class="dt-app-controls">
-                  <span>⏮</span>
-                  <span class="dt-app-play-glow">▶</span>
-                  <span>⏭</span>
-                </div>
-                <div class="dt-app-progress"><span></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="dt-laptop-base" aria-hidden="true">
-            <div class="dt-laptop-notch"></div>
-          </div>
-          <div class="dt-laptop-shadow" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PLATFORM DOWNLOAD SECTION ==================== -->
-    <section class="dt-platforms container" id="platforms" aria-label="Choose your platform">
-      <div class="dt-section-head">
-        <h2 data-dt-i18n="choose_platform">Choose your platform</h2>
-        <p class="dt-os-hint" id="dtOsHint"></p>
-      </div>
-
-      <div class="dt-cards-grid">
-        <!-- Card 1: Windows .EXE -->
-        <article class="dt-platform-card dt-card-stagger-1" data-platform="windows" data-asset-key="exe">
-          <div class="dt-card-sweep" aria-hidden="true"></div>
-          <div class="dt-card-left">
-            <div class="dt-os-icon dt-icon-win" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.45 10.94 4.3v7.23H3V5.45Zm0 13.1 7.94 1.15v-7.14H3v5.99Zm8.81 1.28L21 21.15V12.56h-9.19v7.27Zm0-15.66v7.36H21V2.85l-9.19 1.32Z"/></svg>
-            </div>
-            <div class="dt-card-meta">
-              <div class="dt-card-title">
-                <span class="dt-ext">.EXE</span>
-                <span class="dt-os-badge" data-rec-badge>Recommended</span>
-              </div>
-              <strong data-dt-i18n="exe_title">Quick Installer</strong>
-              <span class="dt-card-sub" data-asset-meta="exe">Latest stable release • 64-bit package</span>
-            </div>
-          </div>
-          <button type="button" class="dt-dl-btn" data-download-btn="exe">
-            <span class="dt-btn-arrow">↓</span>
-            <span class="dt-btn-label" data-dt-i18n="btn_download">Download</span>
-          </button>
-        </article>
-
-        <!-- Card 2: Windows .MSI -->
-        <article class="dt-platform-card dt-card-stagger-2" data-platform="windows" data-asset-key="msi">
-          <div class="dt-card-sweep" aria-hidden="true"></div>
-          <div class="dt-card-left">
-            <div class="dt-os-icon dt-icon-win" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.45 10.94 4.3v7.23H3V5.45Zm0 13.1 7.94 1.15v-7.14H3v5.99Zm8.81 1.28L21 21.15V12.56h-9.19v7.27Zm0-15.66v7.36H21V2.85l-9.19 1.32Z"/></svg>
-            </div>
-            <div class="dt-card-meta">
-              <div class="dt-card-title">
-                <span class="dt-ext">.MSI</span>
-              </div>
-              <strong data-dt-i18n="msi_title">Windows Installer</strong>
-              <span class="dt-card-sub" data-asset-meta="msi">Latest stable release • 64-bit package</span>
-            </div>
-          </div>
-          <button type="button" class="dt-dl-btn" data-download-btn="msi">
-            <span class="dt-btn-arrow">↓</span>
-            <span class="dt-btn-label" data-dt-i18n="btn_download">Download</span>
-          </button>
-        </article>
-
-        <!-- Card 3: Linux .DEB -->
-        <article class="dt-platform-card dt-card-stagger-3" data-platform="linux" data-asset-key="deb">
-          <div class="dt-card-sweep" aria-hidden="true"></div>
-          <div class="dt-card-left">
-            <div class="dt-os-icon dt-icon-linux" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3c-2.5 0-4 2-4 5 0 2-.8 3.6-2 5.4-1.2 1.8-.8 4.6 1 5.6 1.5.8 3.3 1 5 1s3.5-.2 5-1c1.8-1 2.2-3.8 1-5.6-1.2-1.8-2-3.4-2-5.4 0-3-1.5-5-4-5Z"/>
-                <circle cx="10.2" cy="7.5" r="0.8" fill="currentColor"/><circle cx="13.8" cy="7.5" r="0.8" fill="currentColor"/>
-                <path d="M10.5 10.2c1 .7 2 .7 3 0"/>
-              </svg>
-            </div>
-            <div class="dt-card-meta">
-              <div class="dt-card-title">
-                <span class="dt-ext">.DEB</span>
-                <span class="dt-os-badge" data-rec-badge>Recommended</span>
-              </div>
-              <strong data-dt-i18n="deb_title">Debian / Ubuntu</strong>
-              <span class="dt-card-sub" data-asset-meta="deb">Latest stable release • 64-bit package</span>
-            </div>
-          </div>
-          <button type="button" class="dt-dl-btn" data-download-btn="deb">
-            <span class="dt-btn-arrow">↓</span>
-            <span class="dt-btn-label" data-dt-i18n="btn_download">Download</span>
-          </button>
-        </article>
-      </div>
-
-      <div class="dt-helper-wrap">
-        <button type="button" class="dt-helper-trigger" id="dtNotSureBtn" data-dt-i18n="not_sure">
-          ? Not sure which one? &rsaquo;
-        </button>
-      </div>
-
-      <!-- System Requirements Frosted Bar -->
-      <div class="dt-sysreq-bar dt-reveal">
-        <div class="dt-sysreq-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          <strong data-dt-i18n="sysreq_label">System requirements:</strong>
-        </div>
-        <div class="dt-sysreq-item">
-          <span class="dt-sys-dot dt-dot-win" aria-hidden="true"></span>
-          <span>Windows 10 or later</span>
-        </div>
-        <div class="dt-sysreq-item">
-          <span class="dt-sys-dot dt-dot-linux" aria-hidden="true"></span>
-          <span>Ubuntu 20.04+, Debian 11+</span>
-        </div>
-        <div class="dt-sysreq-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
-          <span>Compatible with major package managers</span>
-        </div>
-        <button type="button" class="dt-sysreq-link" id="dtGuideBtn" data-dt-i18n="view_guide">
-          View installation guide →
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== FEATURE HIGHLIGHTS ==================== -->
-    <section class="dt-features container" aria-label="Built for your desktop">
-      <h2 class="dt-features-title dt-reveal" data-dt-i18n="built_for_desktop">Built for your desktop</h2>
-      <div class="dt-features-row">
-        <div class="dt-feature-item dt-reveal-scale">
-          <span class="dt-feature-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
-          </span>
-          <span data-dt-i18n="feat_native">Native desktop experience</span>
-        </div>
-        <div class="dt-feature-item dt-reveal-scale">
-          <span class="dt-feature-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
-          </span>
-          <span data-dt-i18n="feat_keys">Keyboard-friendly controls</span>
-        </div>
-        <div class="dt-feature-item dt-reveal-scale">
-          <span class="dt-feature-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          </span>
-          <span data-dt-i18n="feat_library">Your music library in one place</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="dt-footer dt-reveal">
-    <div class="container dt-footer-inner">
+    <header class="topbar" id="topbar" role="banner">
       <a class="brand" href="index.html" aria-label="OpenTone home">
         <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
           <path class="ot-outer" d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z"/>
@@ -345,49 +25,163 @@
         <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
       </a>
 
-      <nav class="dt-footer-links" aria-label="Desktop release links">
-        <a id="dtReleaseNotesLink" href="https://github.com/aerouslabs-dev/OpenTone/releases/tag/desktop-v1.0.0" target="_blank" rel="noopener noreferrer">Release Notes</a>
-        <span aria-hidden="true">|</span>
-        <button type="button" class="dt-footer-btn" id="dtFooterGuideBtn">Installation Guide</button>
-        <span aria-hidden="true">|</span>
-        <a href="https://github.com/aerouslabs-dev/OpenTone" target="_blank" rel="noopener noreferrer">GitHub Source</a>
-        <span class="dt-footer-heart" aria-label="Made with love">♥</span>
+      <nav class="nav" id="siteNav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="index.html#features" data-i18n="nav_features">Features</a>
+        <a href="index.html#about" data-i18n="nav_about">About</a>
+        <a href="index.html#download" data-i18n="nav_download">Download</a>
+        <a href="desktop.html" class="is-active" data-i18n="nav_desktop">Desktop</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
       </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">বাংলা</button>
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a class="nav-cta" id="headerCta" href="index.html#download">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8V4z"/></svg>
+          <span data-i18n="nav_cta">Get the App</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="dt_eyebrow">Desktop Release (Windows &amp; Linux)</span>
+        <h1 class="section-title" data-i18n="dt_title">Get OpenTone for Desktop</h1>
+        <p class="section-sub" data-i18n="dt_sub">Official Windows (.exe, .msi) and Linux (.deb) installers synced from <code>data/desktop-release.json</code> and GitHub Releases (<code>desktop-v*</code>).</p>
+      </div>
+    </section>
+
+    <section class="subpage-content" id="desktop-download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div>
+            <h2 style="margin:0;font-family:var(--font-display);font-size:1.55rem;" data-i18n="dt_card_title">Latest Stable Desktop Build</h2>
+            <p style="margin:8px 0 0;color:var(--text-muted);" data-i18n="dt_card_sub">Kotlin + Compose Multiplatform Desktop with libmpv/libvlc audio, synced lyrics, 5-band DSP EQ, and local library support.</p>
+            <p id="dtOsHint" style="margin:8px 0 0;color:var(--coral);font-weight:700;font-size:0.9rem;"></p>
+
+            <div class="dl-meta-grid">
+              <div class="dl-stat"><small>Version</small><strong id="dtVersion">1.0.0 (Gen 1)</strong></div>
+              <div class="dl-stat"><small>Tag</small><strong id="dtTag">desktop-v1.0.0</strong></div>
+              <div class="dl-stat"><small>Published</small><strong id="dtDate">Latest</strong></div>
+              <div class="dl-stat"><small>License</small><strong>GPL-3.0</strong></div>
+            </div>
+
+            <p style="margin:14px 0 0;font-size:0.88rem;color:var(--text-muted);" data-i18n="dt_sysreq">
+              System requirements: Windows 10 or later (64-bit) · Ubuntu 20.04+ / Debian 11+ (64-bit)
+            </p>
+
+            <div class="dl-actions" style="margin-top:18px;">
+              <a class="btn btn-coral" id="dtBtnExe" data-magnetic href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.exe">
+                <span>Windows .EXE</span>
+                <small id="dtMetaExe" style="opacity:0.85;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtBtnMsi" href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-windows.msi">
+                <span>Windows .MSI</span>
+                <small id="dtMetaMsi" style="opacity:0.8;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtBtnDeb" href="https://github.com/aerouslabs-dev/OpenTone/releases/download/desktop-v1.0.0/OpenTone-Desktop-1.0.0-linux.deb">
+                <span>Linux .DEB</span>
+                <small id="dtMetaDeb" style="opacity:0.8;font-weight:600;"></small>
+              </a>
+              <a class="btn btn-outline" id="dtReleaseLink" href="https://github.com/aerouslabs-dev/OpenTone/releases/tag/desktop-v1.0.0" target="_blank" rel="noopener noreferrer">GitHub Release</a>
+            </div>
+
+            <div class="checksum-box" style="margin-top:18px;">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.EXE)</strong>
+              <code id="dtShaExe">See SHA256SUMS.txt on GitHub Release</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="exe">Copy</button>
+            </div>
+            <div class="checksum-box" style="margin-top:8px;">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.MSI)</strong>
+              <code id="dtShaMsi">See SHA256SUMS.txt on GitHub Release</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="msi">Copy</button>
+            </div>
+            <div class="checksum-box" style="margin-top:8px;">
+              <strong style="color:var(--coral);font-size:0.74rem;letter-spacing:0.06em;">SHA-256 (.DEB)</strong>
+              <code id="dtShaDeb">See SHA256SUMS.txt on GitHub Release</code>
+              <button type="button" class="ctrl-btn" data-copy-sha="deb">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head reveal" style="margin-top:44px;">
+          <h2 class="section-title" data-i18n="dt_steps_title">Installation Guide</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal">
+            <span class="step-num">1</span>
+            <h3 data-i18n="dt_s1_t">Windows (.EXE Quick Installer)</h3>
+            <p data-i18n="dt_s1_d">Best for personal PCs. Download and run for a per-user install with Start Menu and Desktop shortcuts.</p>
+          </article>
+          <article class="glass-card step-card reveal">
+            <span class="step-num">2</span>
+            <h3 data-i18n="dt_s2_t">Windows (.MSI Installer)</h3>
+            <p data-i18n="dt_s2_d">Standard Windows Installer package for scripted or enterprise deployment.</p>
+          </article>
+          <article class="glass-card step-card reveal">
+            <span class="step-num">3</span>
+            <h3 data-i18n="dt_s3_t">Linux (.DEB Package)</h3>
+            <p data-i18n="dt_s3_d">Install on Ubuntu 20.04+ or Debian 11+ with: <code>sudo apt install ./OpenTone-Desktop-1.0.0-linux.deb</code></p>
+          </article>
+          <article class="glass-card step-card reveal">
+            <span class="step-num">4</span>
+            <h3 data-i18n="dt_s4_t">Verify SHA-256 Checksum</h3>
+            <p data-i18n="dt_s4_d">Compare your installer's SHA-256 digest against the checksums above or <code>SHA256SUMS.txt</code> on GitHub Releases.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brands">
+          <a class="brand" href="index.html" style="color:#f6f6f8;">
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.85,6.15 A9.20,9.20 0 1,0 18.85,17.85 A7.35,7.35 0 1,1 18.85,6.15 Z" fill="#F5F5F7"/>
+              <path d="M9.18,7.84 A5.55,5.55 0 1,1 9.18,16.16 A4.45,4.45 0 1,0 9.18,7.84 Z" fill="#FF6F61"/>
+            </svg>
+            <span class="brand-word">OPENTON<span class="brand-e" aria-hidden="true"><span></span><span></span><span></span></span></span>
+          </a>
+          <span style="color:rgba(255,255,255,0.22);" aria-hidden="true">|</span>
+          <a href="https://aerouslabs.netlify.app" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;color:#9dfcff;text-decoration:none;font-weight:700;font-size:0.9rem;">
+            <img src="assets/brand/aerous-labs-hex.svg" alt="Aerous Labs" width="24" height="24">
+            <span>Aerous Labs</span>
+          </a>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="index.html" data-i18n="footer_home">Home</a>
+          <a href="index.html#features" data-i18n="footer_features">Features</a>
+          <a href="desktop.html" data-i18n="nav_desktop">Desktop</a>
+          <a href="install.html" data-i18n="footer_install">Install Guide</a>
+          <a href="faq.html" data-i18n="footer_faq">FAQ</a>
+          <a href="changelog.html" data-i18n="footer_changelog">Changelog</a>
+          <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
+          <a href="https://github.com/aerouslabs-dev/OpenTone" target="_blank" rel="noopener noreferrer" data-i18n="footer_source">Source</a>
+          <a href="https://t.me/aerouslabs" target="_blank" rel="noopener noreferrer" data-i18n="footer_telegram">Telegram</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aerous Labs. OpenTone is licensed under GPL-3.0.</span>
+        <span>com.aerouslabs.opentone · Zero trackers · Zero ads</span>
+      </div>
     </div>
   </footer>
 
-  <!-- ==================== INSTALLATION & CHECKSUM MODAL ==================== -->
-  <div class="dt-modal-backdrop" id="dtModalBackdrop" hidden aria-hidden="true">
-    <div class="dt-modal" role="dialog" aria-modal="true" aria-labelledby="dtModalTitle">
-      <div class="dt-modal-head">
-        <div>
-          <span class="dt-badge">OPENTONE DESKTOP GUIDE</span>
-          <h3 id="dtModalTitle">Choose &amp; Verify Your Installer</h3>
-        </div>
-        <button type="button" class="dt-modal-close" id="dtModalClose" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="dt-modal-body">
-        <div class="dt-modal-block">
-          <h4>Windows: .EXE vs .MSI</h4>
-          <p><strong>.EXE (Quick Installer)</strong> — Best for personal PCs. One-click per-user install with automatic Start Menu &amp; Desktop shortcuts.</p>
-          <p><strong>.MSI (Windows Installer)</strong> — Standard enterprise/package-manager installer for system deployment or scripted installs.</p>
-        </div>
-
-        <div class="dt-modal-block">
-          <h4>Linux: .DEB (Ubuntu / Debian)</h4>
-          <pre><code>sudo apt install ./OpenTone-Desktop-<span id="dtModalVer">1.0.0</span>-linux.deb</code></pre>
-        </div>
-
-        <div class="dt-modal-block">
-          <h4>SHA-256 Checksum Verification</h4>
-          <p class="dt-modal-note">Verify downloaded files against <a id="dtSumsLink" href="https://github.com/aerouslabs-dev/OpenTone/releases/tag/desktop-v1.0.0" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a>:</p>
-          <div class="dt-sha-list" id="dtShaList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js" defer></script>
   <script src="assets/js/desktop.js" defer></script>
 </body>
 </html>
