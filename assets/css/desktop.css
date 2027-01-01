@@ -148,19 +148,19 @@ body.dt-body {
 }
 
 .dt-vinyl-left {
-  width: 240px;
-  height: 240px;
-  left: -130px;
-  top: 130px;
-  opacity: 0.9;
+  width: 220px;
+  height: 220px;
+  left: -175px;
+  top: 190px;
+  opacity: 0.88;
 }
 
 .dt-vinyl-right {
-  width: 310px;
-  height: 310px;
-  right: -110px;
-  top: 230px;
-  opacity: 0.92;
+  width: 300px;
+  height: 300px;
+  right: -135px;
+  top: 240px;
+  opacity: 0.9;
   animation-duration: 34s;
   animation-direction: reverse;
 }
@@ -219,6 +219,12 @@ body.dt-body {
   fill: var(--dt-orange);
 }
 
+.dt-brand-word {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 .dt-brand-e {
   display: inline-flex;
   flex-direction: column;
@@ -226,6 +232,7 @@ body.dt-body {
   width: 0.56em;
   height: 0.66em;
   margin-left: 0.08em;
+  vertical-align: middle;
 }
 
 .dt-brand-e span {
@@ -348,8 +355,8 @@ body.dt-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: 36px;
-  padding: 58px 0 42px;
+  gap: 40px;
+  padding: 78px 0 64px;
 }
 
 .dt-hero-left {
@@ -697,7 +704,7 @@ body.dt-body {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin: 34px 0 22px;
+  margin: 44px 0 26px;
 }
 
 .dt-section-heading::before,
@@ -776,29 +783,37 @@ body.dt-body {
   box-shadow: 0 22px 54px rgba(24, 24, 27, 0.1), 0 0 0 1px rgba(249, 87, 28, 0.25), 0 10px 28px rgba(249, 87, 28, 0.18);
 }
 
+.dt-card-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+
 .dt-rec-pill {
-  position: absolute;
-  top: 10px;
-  right: 12px;
   padding: 3px 9px;
   border-radius: var(--dt-radius-pill);
   background: var(--dt-peach);
   color: var(--dt-orange);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   display: none;
+  white-space: nowrap;
 }
 
 .dt-card.is-recommended .dt-rec-pill {
   display: inline-flex;
+  align-items: center;
 }
 
 .dt-card-top {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .dt-os-icon {
@@ -1179,7 +1194,7 @@ body.dt-body {
   z-index: 2;
   background: #0d0d10;
   color: #f2f2f6;
-  padding: 46px 24px 32px;
+  padding: 46px 24px 36px;
 }
 
 .dt-footer-inner {
@@ -1192,7 +1207,7 @@ body.dt-body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 20px 28px;
   padding-bottom: 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1208,7 +1223,7 @@ body.dt-body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 18px;
+  gap: 12px 18px;
   justify-content: flex-end;
 }
 
@@ -1227,13 +1242,21 @@ body.dt-body {
 
 .dt-footer-bottom {
   margin-top: 20px;
+  padding-right: 185px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 18px;
+  gap: 10px 20px;
   font-size: 0.82rem;
   color: #9698a8;
+}
+
+@media (max-width: 900px) {
+  .dt-footer-bottom {
+    padding-right: 0;
+    padding-bottom: 48px;
+  }
 }
 
 /* ---------- Keyframes ---------- */

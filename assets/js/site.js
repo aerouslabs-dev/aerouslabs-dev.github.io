@@ -303,6 +303,65 @@
     } catch (_) {}
   });
 
+  // Android download button click-state parity (Download -> Preparing -> Downloading -> Download Ready)
+  const dlPrimaryBtn = document.getElementById("dlPrimaryBtn");
+  dlPrimaryBtn?.addEventListener("click", async (e) => {
+    const url = dlPrimaryBtn.getAttribute("href");
+    const labelEl = document.getElementById("dlPrimaryLabel");
+    if (!url || !labelEl || dlPrimaryBtn.dataset.busy === "1") return;
+    e.preventDefault();
+    dlPrimaryBtn.dataset.busy = "1";
+    const originalLabel = labelEl.textContent;
+    const filename = url.split("/").pop() || "OpenTone-release.apk";
+
+    labelEl.textContent = "Preparing…";
+    try {
+      const res = await fetch(url, { mode: "cors" });
+      if (res.ok && res.body) {
+        const total = Number(res.headers.get("Content-Length") || 0);
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        labelEl.textContent = total > 0 ? "Downloading… 0%" : "Downloading…";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          if (total > 0) {
+            labelEl.textContent = `Downloading… ${Math.round((received / total) * 100)}%`;
+          }
+        }
+        const blobUrl = URL.createObjectURL(new Blob(chunks));
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 6000);
+        labelEl.textContent = "Download Ready";
+      } else {
+        throw new Error("CORS fallback");
+      }
+    } catch (_) {
+      labelEl.textContent = "Downloading…";
+      const a = document.createElement("a");
+      a.href = url;
+      a.rel = "noopener";
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { labelEl.textContent = "Download Ready"; }, 1600);
+    } finally {
+      setTimeout(() => {
+        dlPrimaryBtn.dataset.busy = "0";
+        labelEl.textContent = originalLabel;
+      }, 3800);
+    }
+  });
+
   (async () => {
     try {
       const r = await fetch("data/release.json", { cache: "no-cache" });

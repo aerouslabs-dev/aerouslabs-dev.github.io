@@ -1640,6 +1640,7 @@ img, svg {
 
 .footer-bottom {
   margin-top: 22px;
+  padding-right: 185px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1647,6 +1648,47 @@ img, svg {
   gap: 12px;
   font-size: 0.84rem;
   color: #9698a8;
+}
+
+@media (max-width: 900px) {
+  .footer-bottom {
+    padding-right: 0;
+    padding-bottom: 48px;
+  }
+}
+
+/* Android download button desktop-parity motion */
+#dlPrimaryBtn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
+}
+
+#dlPrimaryBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.42) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+#dlPrimaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 90, 54, 0.45);
+}
+
+#dlPrimaryBtn:hover::after {
+  transform: translateX(120%);
+}
+
+#dlPrimaryBtn svg {
+  transition: transform 0.22s ease;
+}
+
+#dlPrimaryBtn:hover svg {
+  transform: translateY(2px);
 }
 
 /* ---------- Keyframes (GPU-only transform/opacity) ---------- */
